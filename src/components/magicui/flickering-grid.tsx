@@ -30,6 +30,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
   const containerRef = useRef<HTMLDivElement>(null)
   const [isInView, setIsInView] = useState(false)
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 })
+  const canvasSizeRef = useRef({ width: 0, height: 0 })
   const [resolvedColor, setResolvedColor] = useState<string>("rgb(0, 0, 0)")
 
   const resolveColor = useCallback((colorValue: string | undefined): string => {
@@ -114,6 +115,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     [squareSize, gridGap, maxOpacity]
   )
 
+  const gridParamsRef = useRef<ReturnType<typeof setupCanvas> | null>(null)
+
   const updateSquares = useCallback(
     (squares: Float32Array, deltaTime: number) => {
       for (let i = 0; i < squares.length; i++) {
@@ -163,21 +166,31 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    let animationFrameId: number
-    let gridParams: ReturnType<typeof setupCanvas>
+    let animationFrameId: number | undefined
 
     const updateCanvasSize = () => {
       const newWidth = width || container.clientWidth
       const newHeight = height || container.clientHeight
-      setCanvasSize({ width: newWidth, height: newHeight })
-      gridParams = setupCanvas(canvas, newWidth, newHeight)
+
+      if (
+        newWidth === canvasSizeRef.current.width &&
+        newHeight === canvasSizeRef.current.height
+      ) {
+        return
+      }
+
+      const nextSize = { width: newWidth, height: newHeight }
+      canvasSizeRef.current = nextSize
+      setCanvasSize(nextSize)
+      gridParamsRef.current = setupCanvas(canvas, newWidth, newHeight)
     }
 
     updateCanvasSize()
 
     let lastTime = 0
     const animate = (time: number) => {
-      if (!isInView) return
+      const gridParams = gridParamsRef.current
+      if (!isInView || !gridParams) return
 
       const deltaTime = (time - lastTime) / 1000
       lastTime = time
@@ -195,8 +208,14 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       animationFrameId = requestAnimationFrame(animate)
     }
 
+    let resizeFrameId: number | undefined
     const resizeObserver = new ResizeObserver(() => {
-      updateCanvasSize()
+      if (resizeFrameId !== undefined) return
+
+      resizeFrameId = requestAnimationFrame(() => {
+        resizeFrameId = undefined
+        updateCanvasSize()
+      })
     })
 
     resizeObserver.observe(container)
@@ -215,7 +234,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     }
 
     return () => {
-      cancelAnimationFrame(animationFrameId)
+      if (animationFrameId !== undefined) cancelAnimationFrame(animationFrameId)
+      if (resizeFrameId !== undefined) cancelAnimationFrame(resizeFrameId)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
     }
