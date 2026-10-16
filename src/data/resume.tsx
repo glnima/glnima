@@ -160,7 +160,7 @@ export const DATA = {
       school: "Buildspace",
       href: "https://buildspace.so",
       degree: "s3, s4, sf1, s5",
-      logoUrl: "/buildspace.jpg",
+      logoUrl: "/polito-logo.png",
       start: "2023",
       end: "2024",
     },
