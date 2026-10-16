@@ -158,6 +158,7 @@ export const DATA = {
   education: [
     {
       school: "Buildspace",
+      href: "https://polito.it",
       degree: "s3, s4, sf1, s5",
       logoUrl: "/polito-logo.png",
       start: "2023",
@@ -165,7 +166,6 @@ export const DATA = {
     },
     {
       school: "University of Waterloo",
-      href: "https://uwaterloo.ca",
       degree: "Bachelor's Degree of Computer Science (BCS)",
       logoUrl: "/waterloo-logo.png",
       start: "2016",
