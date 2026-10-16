@@ -21,7 +21,7 @@ export const DATA = {
   description:
     "Full-Stack Web Developer building modern web applications and AI-powered tools",
   summary:
-    "I’m a web solutions engineer, and I can handle a project from the first idea to the final deployment. I take on small web projects such as e-commerce stores and corporate websites, as well as much more complex systems. I can also integrate AI into your existing business to get better results. I’m currently studying for a master’s in ICT Engineering, which focuses mainly on machine learning and using it to improve environments and everyday life.",
+    "I’m a **web solutions engineer**, and I can handle a project from the first idea to the final deployment. I take on small web projects such as e-commerce stores and corporate websites, as well as much more complex systems. I can also integrate AI into your existing business to get better results. I’m currently studying for a master’s in **ICT Engineering**, which focuses mainly on machine learning and using it to improve environments and everyday life.",
   avatarUrl: "/me.png",
   skills: [
     { name: "React", icon: ReactLight },
