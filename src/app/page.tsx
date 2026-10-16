@@ -87,7 +87,13 @@ export default function Page() {
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown>
+              <Markdown
+                components={{
+                  strong: ({ children }) => (
+                    <strong className="text-foreground">{children}</strong>
+                  ),
+                }}
+              >
                 {DATA.summary}
               </Markdown>
             </div>
