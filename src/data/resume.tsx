@@ -16,8 +16,8 @@ export const DATA = {
   name: "Nima",
   initials: "N",
   url: "https://glnima.com",
-  location: "San Francisco, CA",
-  locationLink: "https://www.google.com/maps/place/sanfrancisco",
+  location: "Turin, Italy",
+  locationLink: "https://www.google.com/maps/place/Turin,+Italy",
   description:
     "Full-Stack Web Developer building modern web applications and AI-powered tools",
   summary:
