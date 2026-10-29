@@ -118,7 +118,7 @@ export const DATA = {
     {
       school: "Islamic Azad University",
       degree: "Bachelor's degree, Information Technology Engineering",
-      logoUrl: "",
+      logoUrl: "/azad-logo.png",
       start: "2017",
       end: "2021",
     },
