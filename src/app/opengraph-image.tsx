@@ -93,6 +93,14 @@ const styles = {
         letterSpacing: "-0.02em",
         maxWidth: "900px",
     },
+    subtitle: {
+        fontSize: "26px",
+        fontWeight: "500",
+        lineHeight: "1.3",
+        textAlign: "left",
+        color: "#000000",
+        marginBottom: "12px",
+    },
     description: {
         fontSize: "20px",
         fontWeight: "400",
@@ -124,6 +132,7 @@ export default async function Image() {
                             )}
                             <div style={styles.mainContainer}>
                                 <div style={styles.title}>{DATA.name}</div>
+                                <div style={styles.subtitle}>{DATA.title}</div>
                                 {DATA.description && (
                                     <div style={styles.description}>{DATA.description}</div>
                                 )}
