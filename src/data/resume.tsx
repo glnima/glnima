@@ -71,7 +71,7 @@ export const DATA = {
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "glnima94@gmail.com",
+    email: "contact@glnima.com",
     tel: "+393520899033",
     social: {
       GitHub: {
@@ -90,7 +90,7 @@ export const DATA = {
       },
       email: {
         name: "Send Email",
-        url: "mailto:glnima94@gmail.com",
+        url: "mailto:contact@glnima.com",
         icon: Icons.email,
 
         navbar: true,
