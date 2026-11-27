@@ -38,7 +38,7 @@ export const DATA = {
   description:
     "Building modern web applications and AI-powered tools, from idea to launch.",
   summary:
-    "I’m a **web solutions engineer**, and I can handle a project from the first idea to the final deployment. I take on small web projects such as e-commerce stores and corporate websites, as well as much more complex systems. I can also integrate AI into your existing business to get better results. I’m currently studying for a master’s in **ICT Engineering**, which focuses mainly on machine learning and using it to improve environments and everyday life.",
+    "I'm a full-stack developer with 7+ years of experience turning business ideas into production-ready digital products. Since 2019 I've delivered around 60 projects, from e-commerce platforms and corporate websites to complex custom web applications, handling the complete cycle from architecture and cloud infrastructure to frontend, backend and long-term support. My focus today is applied AI: building AI agents, automated workflows and web applications in which AI performs real business tasks and generates usable results. I'm currently studying for a master's in ICT Engineering for Smart Societies at Politecnico di Torino, specialising in machine learning.",
   avatarUrl: "/me.png",
   skills: [
     { name: "React", icon: SiReact },
