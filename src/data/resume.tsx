@@ -29,8 +29,8 @@ import { TbBrandOpenai } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 
 export const DATA = {
-  name: "Nima",
-  initials: "N",
+  name: "Nima Golestani",
+  initials: "NG",
   url: "https://glnima.com",
   location: "Turin, Italy",
   locationLink: "https://www.google.com/maps/place/Turin,+Italy",

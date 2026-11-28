@@ -28,6 +28,9 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: `${DATA.name} | ${DATA.title}`,
     description: DATA.description,
@@ -51,10 +54,27 @@ export const metadata: Metadata = {
     title: `${DATA.name} | ${DATA.title}`,
     card: "summary_large_image",
   },
-  verification: {
-    google: "",
-    yandex: "",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  url: DATA.url,
+  image: new URL(DATA.avatarUrl, DATA.url).toString(),
+  jobTitle: DATA.title,
+  description: DATA.description,
+  email: `mailto:${DATA.contact.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Turin",
+    addressCountry: "IT",
   },
+  alumniOf: DATA.education.map((education) => ({
+    "@type": "CollegeOrUniversity",
+    name: education.school,
+  })),
+  sameAs: [DATA.contact.social.GitHub.url, DATA.contact.social.LinkedIn.url],
 };
 
 export default function RootLayout({
@@ -90,6 +110,10 @@ export default function RootLayout({
             <Navbar />
           </TooltipProvider>
         </ThemeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <SpeedInsights />
       </body>
     </html>
