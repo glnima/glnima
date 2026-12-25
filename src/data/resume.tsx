@@ -1,5 +1,12 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import {
+  BotIcon,
+  HomeIcon,
+  LayoutTemplateIcon,
+  NotebookIcon,
+  ServerCogIcon,
+  ShoppingCartIcon,
+} from "lucide-react";
 import {
   SiClaude,
   SiCpanel,
@@ -70,6 +77,32 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
+  ],
+  services: [
+    {
+      title: "Websites & E-commerce",
+      icon: ShoppingCartIcon,
+      description:
+        "Business websites and online stores, from design to launch: WordPress & WooCommerce or custom Next.js, with payments, shipping and SEO basics set up.",
+    },
+    {
+      title: "AI & Automation",
+      icon: BotIcon,
+      description:
+        "n8n workflows and AI assistants that take repetitive work off your team: emails, WhatsApp, forms, orders and reports handled automatically.",
+    },
+    {
+      title: "Custom Web Apps",
+      icon: LayoutTemplateIcon,
+      description:
+        "Dashboards, internal tools and web apps built around how your business works, with AI features integrated where they add value.",
+    },
+    {
+      title: "Hosting, Domains & Care",
+      icon: ServerCogIcon,
+      description:
+        "Domains, DNS, business email, hosting migrations, SSL, speed fixes and ongoing maintenance, so everything keeps running.",
+    },
   ],
   contact: {
     email: "contact@glnima.com",
