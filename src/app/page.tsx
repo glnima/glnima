@@ -8,6 +8,7 @@ import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
+import ServicesSection from "@/components/section/services-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
@@ -115,6 +116,11 @@ export default function Page() {
             </div>
           </BlurFade>
         </div>
+      </section>
+      <section id="services">
+        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <ServicesSection />
+        </BlurFade>
       </section>
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-6">
